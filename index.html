@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="theme-color" content="#1f3a93">
+<title>Global Arias - Ventas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--azul:#1f3a93;--azul2:#2c4fc2;--rojo:#c62828;--verde:#2e7d32;--amar:#f9a825;--gris:#eef1f8;--borde:#c9d1e6;--tx:#111827;--mute:#4b5563}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:20px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background:#fff;-webkit-tap-highlight-color:transparent;user-select:none}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;cursor:pointer;min-height:64px;padding:0 18px;background:var(--gris);color:var(--tx)}
+button:active{transform:scale(.97);filter:brightness(.92)}
+button:disabled{opacity:.35}
+input{font:inherit;font-size:24px;min-height:64px;border:3px solid var(--borde);border-radius:12px;padding:0 14px;width:100%;background:#fff;color:var(--tx);user-select:text}
+input:focus{outline:none;border-color:var(--azul2)}
+.pri{background:var(--azul);color:#fff}.ok{background:var(--verde);color:#fff}.no{background:var(--rojo);color:#fff}
+.hide{display:none!important}
+header{display:flex;align-items:center;gap:10px;background:var(--azul);color:#fff;padding:6px 12px;height:64px}
+header .paso{font-size:18px;opacity:.85;flex:1}
+header button{background:rgba(255,255,255,.15);color:#fff;min-height:50px;font-size:17px}
+#sync{display:flex;align-items:center;gap:8px;font-size:17px;background:rgba(255,255,255,.14);border-radius:24px;padding:0 16px;min-height:50px}
+main{height:calc(100% - 64px);overflow:auto}
+.screen{padding:16px 20px;min-height:100%;display:flex;flex-direction:column}
+h1{font-size:30px;margin:4px 0 14px;text-align:center}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:760px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.g3{grid-template-columns:1fr 1fr}}
+.cli{min-height:80px;font-size:22px;background:#fff;border:3px solid var(--borde);text-align:center;line-height:1.15}
+.esc{min-height:96px;background:#fff;border:3px solid var(--borde);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.esc b{font-size:38px;color:var(--azul);line-height:1}.esc span{font-size:16px;color:var(--mute);font-weight:600}
+.esc .n{position:relative}
+.esc .badge{position:absolute;top:-12px;right:-34px;background:var(--verde);color:#fff;border-radius:20px;font-size:20px;font-weight:800;padding:2px 10px}
+.esc.sel{border-color:var(--verde);background:#eef8ef}
+.foot{margin-top:auto;padding:12px 0 4px;position:sticky;bottom:0;background:#fff;display:grid;gap:12px;grid-template-columns:1fr 2fr}
+.foot.one{grid-template-columns:1fr}
+.foot button{min-height:76px;font-size:24px}
+.sug{display:grid;gap:10px;margin-top:12px}
+.sug button{background:#fff;border:3px solid var(--borde);text-align:left;font-size:22px}
+.lines{display:grid;gap:10px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;background:var(--gris);border-radius:14px;padding:10px 14px}
+.ln .nm{font-size:24px;font-weight:800}.ln .nm small{display:block;font-size:18px;font-weight:600;color:var(--mute)}
+.ln .q{display:flex;align-items:center;gap:10px}.ln .q button{width:64px;padding:0;font-size:32px;background:#fff}
+.ln .q output{min-width:44px;text-align:center;font-size:32px;font-weight:800}
+.ln .pr{background:#fff;font-size:18px;min-width:120px}
+.tot{display:flex;justify-content:space-between;align-items:center;background:var(--azul);color:#fff;border-radius:14px;padding:12px 18px;margin-top:12px;font-size:24px}
+.tot b{font-size:38px}
+.rev{max-width:720px;margin:0 auto;width:100%}
+.rev .rw{display:flex;justify-content:space-between;font-size:24px;padding:10px 4px;border-bottom:2px solid var(--gris)}
+.big{font-size:44px;font-weight:800;text-align:center;margin:8px 0}
+.mid{max-width:720px;margin:0 auto;width:100%}
+.check{width:140px;height:140px;border-radius:50%;background:var(--verde);color:#fff;font-size:90px;display:flex;align-items:center;justify-content:center;margin:20px auto}
+.hist{width:100%;border-collapse:collapse;font-size:19px}
+.hist td,.hist th{padding:12px 8px;border-bottom:2px solid var(--gris);text-align:left}.hist .r{text-align:right}
+.tag{font-size:16px;padding:4px 10px;border-radius:12px;white-space:nowrap}
+.t-ok{background:#e3f4e4;color:var(--verde)}.t-p{background:#fff4d6;color:#7a5600}.t-d{background:#fde4e4;color:var(--rojo)}
+.cfg{max-width:640px;margin:0 auto;display:grid;gap:12px;width:100%}
+.lbl{font-size:17px;font-weight:700;color:var(--mute);margin:0 0 4px}
+/* teclado numérico */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:8}
+.pad{background:#fff;border-radius:18px;padding:16px;width:min(440px,94vw);display:grid;gap:10px}
+.pad .t{font-size:22px;font-weight:800;text-align:center}
+.pad .v{font-size:44px;font-weight:800;text-align:center;background:var(--gris);border-radius:12px;padding:6px;min-height:68px}
+.pad .k{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad .k button{min-height:64px;font-size:30px;background:var(--gris)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:16px 24px;border-radius:14px;font-size:20px;z-index:9;text-align:center}
+.ticket{background:#fff;border:1px dashed #999;width:320px;padding:14px;font:14px/1.35 "Courier New",monospace;color:#000}
+.ticket h2{font:700 17px/1.2 system-ui,Arial;margin:0;text-align:center}
+.ticket .c{text-align:center}.ticket hr{border:0;border-top:1px dashed #000;margin:8px 0}
+.ticket table{width:100%;border-collapse:collapse}.ticket td{vertical-align:top;padding:2px 4px 2px 0}.ticket .r{text-align:right}
+#printArea{position:absolute;left:-9999px;top:0}
+@media print{
+  body *{visibility:hidden}
+  #printArea,#printArea *{visibility:visible}
+  #printArea{position:absolute;left:0;top:0;width:72mm}
+  #printArea .ticket{width:72mm;border:0;padding:0;font-size:12px}
+  @page{size:80mm auto;margin:3mm}
+}
+</style>
+</head>
+<body>
+<header>
+  <span class="paso" id="pasoTxt">Nueva venta</span>
+  <div id="sync" role="button"><span id="syncTxt">—</span></div>
+  <button id="bHist">Ventas de hoy</button>
+  <button id="bCfg" aria-label="Configuración">⚙️</button>
+</header>
+<main>
+
+<!-- PASO 1: CLIENTE -->
+<section id="s-cli" class="screen">
+  <h1>¿A qué ferretería le vendes?</h1>
+  <div id="recientes" class="grid g3"></div>
+  <p class="lbl" style="margin-top:18px">¿No está arriba? Escribe el nombre:</p>
+  <input id="cliIn" placeholder="Ej: La Union" autocomplete="off">
+  <div id="sug" class="sug"></div>
+</section>
+
+<!-- Cliente nuevo -->
+<section id="s-nuevo" class="screen hide">
+  <h1>Ferretería nueva</h1>
+  <div class="mid grid">
+    <div class="big" id="nuevoNom" style="font-size:34px"></div>
+    <p class="lbl">RUC (si lo tiene, si no déjelo vacío)</p>
+    <input id="nRuc" inputmode="numeric" maxlength="11">
+    <p class="lbl">Celular (si lo tiene, si no déjelo vacío)</p>
+    <input id="nCel" inputmode="tel" maxlength="12">
+  </div>
+  <div class="foot"><button id="nBack">← Volver</button><button id="nOk" class="pri">Siguiente →</button></div>
+</section>
+
+<!-- PASO 2: PRODUCTOS -->
+<section id="s-prod" class="screen hide">
+  <h1 id="prodTit">¿Qué escaleras le vendes?</h1>
+  <p class="lbl" style="text-align:center;margin-top:-8px">Toque una vez por cada escalera (número de pasos)</p>
+  <div id="prods" class="grid g5"></div>
+  <div id="lines" class="lines" style="margin-top:14px"></div>
+  <div class="tot"><span>TOTAL</span><b id="total">S/ 0.00</b></div>
+  <div class="foot"><button id="pBack">← Cambiar ferretería</button><button id="pNext" class="pri" disabled>Siguiente →</button></div>
+</section>
+
+<!-- PASO 3: REVISAR -->
+<section id="s-rev" class="screen hide">
+  <h1>Revise la venta</h1>
+  <div class="rev" id="revBox"></div>
+  <div class="foot"><button id="rBack">← Corregir</button><button id="rPrint" class="ok">✓ Está bien · IMPRIMIR</button></div>
+</section>
+
+<!-- PASO 4: ¿DEBE? -->
+<section id="s-debe" class="screen hide">
+  <h1>¿Le pagaron todo?</h1>
+  <p class="big" id="debeTot" style="font-size:32px"></p>
+  <div class="grid g2 mid" style="margin-top:10px">
+    <button id="dNo" class="ok" style="min-height:160px;font-size:32px">SÍ, PAGÓ TODO</button>
+    <button id="dSi" class="no" style="min-height:160px;font-size:32px">NO, QUEDÓ DEBIENDO</button>
+  </div>
+  <div class="foot one"><button id="dReimp">🖨️ Volver a imprimir</button></div>
+</section>
+
+<!-- PASO 5: LISTO -->
+<section id="s-fin" class="screen hide">
+  <div class="check">✓</div>
+  <h1>¡Venta guardada!</h1>
+  <p class="big" id="finTxt" style="font-size:26px;font-weight:600"></p>
+  <div class="foot one"><button id="fNueva" class="pri">NUEVA VENTA</button></div>
+</section>
+
+<!-- HISTORIAL -->
+<section id="s-hist" class="screen hide">
+  <h1>Ventas guardadas en la tablet</h1>
+  <div id="histList"></div>
+  <div class="foot"><button id="hBack">← Volver</button><button id="hSync" class="pri">Enviar ahora</button></div>
+</section>
+
+<!-- CONFIGURACIÓN -->
+<section id="s-cfg" class="screen hide">
+  <div class="cfg">
+    <h1>Configuración</h1>
+    <label><p class="lbl">URL de la API (termina en /exec)</p><input id="cUrl" autocomplete="off"></label>
+    <label><p class="lbl">Token</p><input id="cTok" autocomplete="off"></label>
+    <label><p class="lbl">Próximo N° de proforma</p><input id="cNum" type="number" inputmode="numeric" min="1"></label>
+    <label><p class="lbl">PIN de configuración</p><input id="cPin" inputmode="numeric" maxlength="8"></label>
+    <div class="grid g2"><button id="cSave" class="pri">Guardar</button><button id="cTest">Probar conexión</button></div>
+    <p id="cInfo" class="lbl"></p>
+    <button id="cBack">← Volver a ventas</button>
+  </div>
+</section>
+</main>
+
+<!-- Teclado numérico -->
+<div id="padModal" class="modal hide"><div class="pad">
+  <div class="t" id="padTit"></div>
+  <div class="v" id="padVal"></div>
+  <div class="k" id="padKeys"></div>
+  <div class="grid g2"><button id="padCancel">Cancelar</button><button id="padOk" class="pri">Aceptar</button></div>
+</div></div>
+<div id="toast" class="toast hide"></div>
+<div id="printArea"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var EMPRESA={nombre:'GLOBAL ARIAS S.A.C.',dir:'Cal.5 Mza. E Lote 25 APV. Praderas de Pariachi',dist:'Ate - Lima - Lima',tel:'908661912 / 975735302',mail:'global.arias.adm@gmail.com',banco:'BCP 1916929407008',cci:'CCI 00219100692940700856',yape:'Yape 979 061 874'};
+
+// ---------- datos guardados en la tablet ----------
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast('No se pudo guardar en la tablet')}}
+var cfg=load('ga_cfg',{url:'',token:'',next:38,pin:'1234'});
+var cat=load('ga_cat',{productos:[],clientes:[],ts:0});
+var ventas=load('ga_ventas',[]);
+
+// ---------- utilidades ----------
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function m(n){return 'S/ '+(Number(n)||0).toFixed(2)}
+function pad(n){n=String(n);while(n.length<6)n='0'+n;return n}
+function hoy(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function fechaTxt(iso){var p=iso.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+function uid(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
+var tt;function toast(t){var e=$('toast');e.textContent=t;e.classList.remove('hide');clearTimeout(tt);tt=setTimeout(function(){e.classList.add('hide')},3000)}
+function pasos(nombre){var r=/(\d+)\s*$/.exec(nombre||'');return r?r[1]:''}
+function corto(l){return pasos(l.nombre)?'Escalera de '+pasos(l.nombre)+' pasos':l.nombre}
+
+// ---------- pantallas ----------
+var titulos={cli:'Paso 1 de 4 · Ferretería',nuevo:'Paso 1 de 4 · Ferretería nueva',prod:'Paso 2 de 4 · Escaleras',rev:'Paso 3 de 4 · Revisar',debe:'Paso 4 de 4 · Pago',fin:'Listo',hist:'Ventas guardadas',cfg:'Configuración'};
+function ver(s){Object.keys(titulos).forEach(function(p){$('s-'+p).classList.toggle('hide',p!==s)});$('pasoTxt').textContent=titulos[s];document.querySelector('main').scrollTop=0}
+
+// ---------- teclado numérico grande ----------
+var padCb=null,padTxt='';
+(function(){var k=['1','2','3','4','5','6','7','8','9','.','0','⌫'];
+  $('padKeys').innerHTML=k.map(function(x){return '<button data-k="'+x+'">'+x+'</button>'}).join('')})();
+function teclado(titulo,valor,cb){padTxt=valor?String(valor):'';padCb=cb;$('padTit').textContent=titulo;mostrarPad();$('padModal').classList.remove('hide')}
+function mostrarPad(){$('padVal').textContent=padTxt?'S/ '+padTxt:'S/ 0'}
+$('padKeys').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.k;
+  if(k==='⌫')padTxt=padTxt.slice(0,-1);else if(k==='.'){if(padTxt.indexOf('.')<0)padTxt=(padTxt||'0')+'.'}
+  else if(padTxt.length<8)padTxt=(padTxt==='0'?'':padTxt)+k;mostrarPad()});
+$('padCancel').onclick=function(){$('padModal').classList.add('hide')};
+$('padOk').onclick=function(){var v=Number(padTxt);$('padModal').classList.add('hide');if(padCb)padCb(v)};
+
+// ---------- venta actual ----------
+var venta,actual;
+function empezar(){venta={cliente:'',ruc:'',celular:'',lineas:[]};actual=null;$('cliIn').value='';$('sug').innerHTML='';pintarRecientes();ver('cli')}
+
+// ---------- PASO 1: cliente ----------
+function pintarRecientes(){
+  var vistos={},rec=[];
+  ventas.forEach(function(v){if(!vistos[v.cliente]&&rec.length<9){vistos[v.cliente]=1;rec.push(v.cliente)}});
+  if(!rec.length){$('recientes').innerHTML='';return}
+  $('recientes').innerHTML=rec.map(function(n,i){return '<button class="cli" data-n="'+esc(n)+'">'+esc(n)+'</button>'}).join('');
+}
+$('recientes').addEventListener('click',function(e){var b=e.target.closest('button');if(b)elegir(buscarCli(b.dataset.n)||{nombre:b.dataset.n})});
+function buscarCli(n){return cat.clientes.filter(function(c){return c.nombre===n})[0]}
+$('cliIn').addEventListener('input',function(){
+  var q=this.value.trim().toUpperCase(),h='';
+  if(q.length>=2){
+    cat.clientes.filter(function(c){return c.nombre.toUpperCase().indexOf(q)>=0}).slice(0,5)
+      .forEach(function(c){h+='<button data-n="'+esc(c.nombre)+'">'+esc(c.nombre)+'</button>'});
+    h+='<button data-nuevo="1" style="border-color:var(--verde);color:var(--verde)">➕ Es una ferretería nueva: '+esc(q)+'</button>';
+  }
+  $('sug').innerHTML=h;
+});
+$('sug').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.nuevo){$('nuevoNom').textContent=$('cliIn').value.trim().toUpperCase();$('nRuc').value='';$('nCel').value='';ver('nuevo')}
+  else elegir(buscarCli(b.dataset.n))});
+$('nBack').onclick=function(){ver('cli')};
+$('nOk').onclick=function(){elegir({nombre:$('nuevoNom').textContent,ruc:$('nRuc').value.trim(),celular:$('nCel').value.trim(),nuevo:true})};
+function elegir(c){venta.cliente=c.nombre;venta.ruc=c.ruc||'';venta.celular=c.celular||'';venta.nuevo=!!c.nuevo;
+  $('prodTit').textContent='¿Qué escaleras le vendes a '+c.nombre+'?';pintarProductos();pintar();ver('prod')}
+
+// ---------- PASO 2: productos ----------
+function pintarProductos(){
+  if(!cat.productos.length){$('prods').innerHTML='<p class="lbl">No hay productos. Pida a Guido que configure la tablet.</p>';return}
+  $('prods').innerHTML=cat.productos.map(function(p,i){
+    var l=venta.lineas.filter(function(x){return x.codigo===p.codigo})[0];
+    return '<button class="esc'+(l?' sel':'')+'" data-i="'+i+'"><span class="n"><b>'+esc(pasos(p.nombre)||p.codigo)+'</b>'+(l?'<span class="badge">'+l.cantidad+'</span>':'')+'</span><span>'+(pasos(p.nombre)?'pasos':'')+'</span></button>'}).join('');
+}
+$('prods').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;var p=cat.productos[+b.dataset.i];
+  var l=venta.lineas.filter(function(x){return x.codigo===p.codigo})[0];
+  if(l)l.cantidad++;else venta.lineas.push({codigo:p.codigo,nombre:p.nombre,cantidad:1,precio:p.precio});
+  pintar();
+});
+function total(v){return (v||venta).lineas.reduce(function(s,l){return s+l.cantidad*l.precio},0)}
+function pintar(){
+  pintarProductos();
+  $('lines').innerHTML=venta.lineas.map(function(l,i){
+    return '<div class="ln"><div class="nm">'+esc(corto(l))+'<small>'+m(l.precio)+' c/u = '+m(l.cantidad*l.precio)+'</small></div>'+
+      '<div class="q"><button data-a="-" data-i="'+i+'">−</button><output>'+l.cantidad+'</output><button data-a="+" data-i="'+i+'">+</button></div>'+
+      '<button class="pr" data-p="'+i+'">Cambiar<br>precio</button></div>'}).join('');
+  $('total').textContent=m(total());$('pNext').textContent=venta.lineas.length?'Siguiente →  (Total '+m(total())+')':'Siguiente →';
+  $('pNext').disabled=!venta.lineas.length||!venta.lineas.every(function(l){return l.precio>0});
+}
+$('lines').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.p!=null){var l=venta.lineas[+b.dataset.p];
+    teclado('Precio de cada '+corto(l).toLowerCase(),l.precio,function(v){if(v>0){l.precio=v;pintar()}else toast('El precio debe ser mayor a 0')});return}
+  var i=+b.dataset.i,ln=venta.lineas[i];ln.cantidad+=b.dataset.a==='+'?1:-1;
+  if(ln.cantidad<1)venta.lineas.splice(i,1);pintar();
+});
+$('pBack').onclick=function(){ver('cli')};
+$('pNext').onclick=function(){
+  actual={id:uid(),numero:cfg.next,fecha:hoy(),cliente:venta.cliente,ruc:venta.ruc,celular:venta.celular,nuevo:venta.nuevo,
+    lineas:venta.lineas.map(function(l){return{codigo:l.codigo,nombre:l.nombre,cantidad:l.cantidad,precio:l.precio}})};
+  actual.total=total(actual);
+  $('revBox').innerHTML='<div class="rw"><span>Ferretería</span><b>'+esc(actual.cliente)+'</b></div>'+
+    actual.lineas.map(function(l){return '<div class="rw"><span>'+l.cantidad+' × '+esc(corto(l))+'</span><b>'+m(l.cantidad*l.precio)+'</b></div>'}).join('')+
+    '<div class="tot"><span>TOTAL</span><b>'+m(actual.total)+'</b></div>';
+  ver('rev');
+};
+
+// ---------- PASO 3: revisar e imprimir ----------
+function ticketHTML(v){
+  return '<div class="ticket"><h2>'+EMPRESA.nombre+'</h2><div class="c">'+EMPRESA.dir+'<br>'+EMPRESA.dist+'<br>Tel. '+EMPRESA.tel+'<br>'+EMPRESA.mail+'</div><hr>'+
+  '<div><b>PROFORMA N° '+pad(v.numero)+'</b></div><div>Fecha: '+fechaTxt(v.fecha)+'</div><div>Señor(es): '+esc(v.cliente)+'</div>'+
+  (v.ruc?'<div>RUC: '+esc(v.ruc)+'</div>':'')+'<hr><table><tr><td>Cant</td><td>Descripción</td><td class="r">P.U.</td><td class="r">Importe</td></tr>'+
+  v.lineas.map(function(l){return '<tr><td>'+l.cantidad+'</td><td>'+esc(corto(l))+'</td><td class="r">'+Number(l.precio).toFixed(2)+'</td><td class="r">'+(l.cantidad*l.precio).toFixed(2)+'</td></tr>'}).join('')+
+  '</table><hr><div style="display:flex;justify-content:space-between;font-size:16px"><b>TOTAL</b><b>'+m(v.total)+'</b></div><hr>'+
+  '<div class="c">'+EMPRESA.banco+'<br>'+EMPRESA.cci+'<br>'+EMPRESA.yape+'</div></div>';
+}
+function imprimir(v){$('printArea').innerHTML=ticketHTML(v);try{window.print()}catch(e){}}
+$('rBack').onclick=function(){ver('prod')};
+$('rPrint').onclick=function(){imprimir(actual);$('debeTot').textContent='Total: '+m(actual.total);ver('debe')};
+$('dReimp').onclick=function(){imprimir(actual)};
+
+// ---------- PASO 4: ¿debe? ----------
+$('dNo').onclick=function(){registrar(0)};
+$('dSi').onclick=function(){
+  teclado('¿Cuánto quedó debiendo?','',function(d){
+    if(!(d>0)){toast('Escriba cuánto quedó debiendo');return}
+    if(d>actual.total){toast('No puede deber más que el total ('+m(actual.total)+')');return}
+    registrar(d);
+  });
+};
+function registrar(debe){
+  actual.debe=debe;actual.sync=false;actual.creado=Date.now();
+  ventas.unshift(actual);if(ventas.length>500)ventas=ventas.filter(function(v,i){return i<500||!v.sync});
+  cfg.next=actual.numero+1;save('ga_cfg',cfg);save('ga_ventas',ventas);
+  var c=buscarCli(actual.cliente);
+  if(!c)cat.clientes.push({nombre:actual.cliente,ruc:actual.ruc,celular:actual.celular});
+  cat.productos.forEach(function(p){actual.lineas.forEach(function(l){if(l.codigo===p.codigo)p.precio=l.precio})});
+  save('ga_cat',cat);
+  $('finTxt').innerHTML='Proforma N° '+pad(actual.numero)+' · '+esc(actual.cliente)+'<br>'+(debe?'Quedó debiendo <b style="color:var(--rojo)">'+m(debe)+'</b>':'Pagó todo <b style="color:var(--verde)">'+m(actual.total)+'</b>');
+  ver('fin');estado();enviar();
+}
+$('fNueva').onclick=empezar;
+
+// ---------- envío al Google Sheets ----------
+var enviando=false;
+function pendientes(){return ventas.filter(function(v){return !v.sync&&!v.error})}
+function estado(){
+  var n=pendientes().length;
+  $('syncTxt').textContent=n?'⏳ '+n+(n===1?' venta esperando señal':' ventas esperando señal'):'✓ Todo enviado';
+}
+function enviar(){
+  var p=pendientes();if(enviando||!p.length||!cfg.url||!navigator.onLine){estado();return}
+  enviando=true;$('syncTxt').textContent='Enviando…';
+  var cuerpo=JSON.stringify({token:cfg.token,ventas:p.map(function(v){return{id:v.id,numero:v.numero,fecha:v.fecha,cliente:v.cliente,ruc:v.ruc,celular:v.celular,debe:v.debe,
+    lineas:v.lineas.map(function(l){return{codigo:l.codigo,cantidad:l.cantidad,precio:l.precio}})}})});
+  fetch(cfg.url,{method:'POST',body:cuerpo}).then(function(r){return r.json()}).then(function(r){
+    if(!r.ok)throw new Error(r.error||'error');
+    var ok={};r.recibidas.forEach(function(id){ok[id]=1});
+    ventas.forEach(function(v){if(ok[v.id])v.sync=true});(r.rechazadas||[]).forEach(function(x){ventas.forEach(function(v){if(v.id===x.id)v.error=x.error})});save('ga_ventas',ventas);
+  }).catch(function(){}).then(function(){enviando=false;estado();if(!$('s-hist').classList.contains('hide'))pintarHist()});
+}
+$('sync').onclick=enviar;
+window.addEventListener('online',enviar);
+setInterval(enviar,60000);
+
+function actualizarCatalogo(){
+  if(!cfg.url)return Promise.reject(new Error('Falta la URL'));
+  return fetch(cfg.url,{method:'POST',body:JSON.stringify({token:cfg.token,accion:'catalogo'})}).then(function(r){return r.json()}).then(function(r){
+    if(!r.ok||!r.productos)throw new Error(r.error||'Token incorrecto');
+    var nombres={};r.clientes.forEach(function(c){nombres[c.nombre]=1});
+    cat.clientes.forEach(function(c){if(!nombres[c.nombre])r.clientes.push(c)});
+    cat={productos:r.productos,clientes:r.clientes,ts:Date.now()};save('ga_cat',cat);return cat;
+  });
+}
+
+// ---------- historial ----------
+function pintarHist(){
+  if(!ventas.length){$('histList').innerHTML='<p class="lbl" style="text-align:center">Todavía no hay ventas</p>';return}
+  $('histList').innerHTML='<table class="hist">'+ventas.slice(0,60).map(function(v,i){
+    return '<tr><td><b>N° '+pad(v.numero)+'</b><br>'+fechaTxt(v.fecha)+'</td><td>'+esc(v.cliente)+'</td><td class="r">'+m(v.total)+(v.debe?'<br><span class="tag t-d">Debe '+m(v.debe)+'</span>':'')+'</td><td>'+(v.sync?'<span class="tag t-ok">✓ Enviada</span>':v.error?'<span class="tag t-d">⚠ Avise a Guido</span>':'<span class="tag t-p">⏳ Esperando señal</span>')+'</td><td><button data-r="'+i+'" style="min-height:54px;font-size:17px">🖨️ Imprimir</button></td></tr>'}).join('')+'</table>';
+}
+$('histList').addEventListener('click',function(e){var b=e.target.closest('button[data-r]');if(b)imprimir(ventas[+b.dataset.r])});
+$('bHist').onclick=function(){pintarHist();ver('hist')};
+$('hBack').onclick=empezar;
+$('hSync').onclick=enviar;
+
+// ---------- configuración (con PIN) ----------
+$('bCfg').onclick=function(){
+  padTxt='';padCb=function(){
+    if(padTxt!==String(cfg.pin)){toast('PIN incorrecto');return}
+    $('cUrl').value=cfg.url;$('cTok').value=cfg.token;$('cNum').value=cfg.next;$('cPin').value=cfg.pin;
+    $('cInfo').textContent='Catálogo: '+cat.productos.length+' productos, '+cat.clientes.length+' clientes · Ventas en la tablet: '+ventas.length+' ('+pendientes().length+' sin enviar)';
+    ver('cfg');
+  };
+  $('padTit').textContent='PIN de configuración';$('padModal').classList.remove('hide');
+  $('padVal').textContent='';mostrarPinPad();
+};
+function mostrarPinPad(){$('padVal').textContent=padTxt.replace(/./g,'●')||' '}
+$('padKeys').addEventListener('click',function(){if($('padTit').textContent==='PIN de configuración')mostrarPinPad()});
+function guardarCfg(){cfg.url=$('cUrl').value.trim();cfg.token=$('cTok').value.trim();
+  cfg.next=Math.max(1,parseInt($('cNum').value,10)||cfg.next);cfg.pin=$('cPin').value.trim()||cfg.pin;save('ga_cfg',cfg)}
+$('cSave').onclick=function(){guardarCfg();toast('Guardado');estado()};
+$('cTest').onclick=function(){guardarCfg();$('cInfo').textContent='Conectando…';
+  actualizarCatalogo().then(function(c){$('cInfo').textContent='✓ Conectado: '+c.productos.length+' productos y '+c.clientes.length+' clientes';enviar()})
+  .catch(function(e){$('cInfo').textContent='✗ No se pudo conectar: '+e.message})};
+$('cBack').onclick=empezar;
+
+// ---------- inicio ----------
+empezar();estado();
+if(navigator.onLine&&cfg.url)actualizarCatalogo().catch(function(){});
+enviar();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>
