@@ -10,7 +10,8 @@
 <style>
 :root{--azul:#1f3a93;--azul2:#2c4fc2;--rojo:#c62828;--verde:#2e7d32;--amar:#f9a825;--gris:#eef1f8;--borde:#c9d1e6;--tx:#111827;--mute:#4b5563}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;font:20px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background:#fff;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;}
+body{display:flex;flex-direction:column;font:20px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background:#fff;-webkit-tap-highlight-color:transparent;user-select:none}
 button{font:inherit;font-weight:700;border:0;border-radius:14px;cursor:pointer;min-height:64px;padding:0 18px;background:var(--gris);color:var(--tx)}
 button:active{transform:scale(.97);filter:brightness(.92)}
 button:disabled{opacity:.35}
@@ -18,11 +19,11 @@ input{font:inherit;font-size:24px;min-height:64px;border:3px solid var(--borde);
 input:focus{outline:none;border-color:var(--azul2)}
 .pri{background:var(--azul);color:#fff}.ok{background:var(--verde);color:#fff}.no{background:var(--rojo);color:#fff}
 .hide{display:none!important}
-header{display:flex;align-items:center;gap:10px;background:var(--azul);color:#fff;padding:6px 12px;height:64px}
+header{display:flex;align-items:center;gap:10px;background:var(--azul);color:#fff;padding:6px 12px;min-height:64px;flex:none}
 header .paso{font-size:18px;opacity:.85;flex:1}
 header button{background:rgba(255,255,255,.15);color:#fff;min-height:50px;font-size:17px}
 #sync{display:flex;align-items:center;gap:8px;font-size:17px;background:rgba(255,255,255,.14);border-radius:24px;padding:0 16px;min-height:50px}
-main{height:calc(100% - 64px);overflow:auto}
+main{flex:1;min-height:0;overflow:auto}
 .screen{padding:16px 20px;min-height:100%;display:flex;flex-direction:column}
 h1{font-size:27px;margin:0 0 8px;text-align:center}
 .grid{display:grid;gap:14px}
@@ -63,15 +64,43 @@ h1{font-size:27px;margin:0 0 8px;text-align:center}
 .tag{font-size:16px;padding:4px 10px;border-radius:12px;white-space:nowrap}
 .t-a{background:#fff1d6;color:#8a5a00}
 .t-ok{background:#e3f4e4;color:var(--verde)}.t-p{background:#fff4d6;color:#7a5600}.t-d{background:#fde4e4;color:var(--rojo)}
-.kb{position:sticky;bottom:0;background:#fff;padding-top:10px;margin-top:auto;display:grid;gap:6px}
-.kb .r{display:grid;gap:6px}
-.kb button{min-height:44px;padding:0;font-size:22px;background:var(--gris)}
 #s-cli.typing h1{display:none}
 #s-cli.typing #sug{grid-template-columns:1fr 1fr}
 #s-cli.typing #sug button{min-height:54px;font-size:19px;padding:0 12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.kb .sp{font-size:18px}
 .cfg{max-width:640px;margin:0 auto;display:grid;gap:12px;width:100%}
 .lbl{font-size:17px;font-weight:700;color:var(--mute);margin:0 0 4px}
+/* ===== celular en vertical ===== */
+@media (max-width:600px){
+  html,body{font-size:18px}
+  header{flex-wrap:wrap;gap:8px;padding:6px 8px}
+  header .t{display:none}
+  header button{min-height:46px;min-width:52px;font-size:22px;padding:0 10px}
+  #sync{flex:1;justify-content:center;min-height:46px;font-size:16px;padding:0 10px}
+  header .paso{order:9;flex-basis:100%;font-size:16px;text-align:center;opacity:.9;padding-bottom:2px}
+  .screen{padding:12px 12px}
+  h1{font-size:23px}
+  .grid.g3,#recientes{grid-template-columns:1fr 1fr}
+  .g5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g2.mid{grid-template-columns:1fr}
+  .g2.mid button{min-height:96px!important;font-size:25px!important}
+  .pp{flex-direction:column;align-items:stretch;gap:6px;padding:8px 12px}
+  .pp .tx{text-align:center}.pp .tx b{font-size:30px}
+  .pp button{min-width:0}
+  .esc{min-height:60px}.esc b{font-size:28px}.esc span{font-size:14px}
+  #prods{gap:8px}
+  .ln{padding:6px 10px;gap:8px}.ln .nm{font-size:18px;line-height:1.2}.ln .nm small{font-size:14px}
+  .toast{width:88vw;font-size:18px;padding:14px 16px}
+  .ln .q button{width:52px;font-size:28px}
+  .ln .q output{font-size:26px;min-width:32px}
+  .rev .rw{font-size:18px;gap:10px}.rev .rw b{text-align:right}
+  .tot{font-size:20px;padding:10px 14px}.tot b{font-size:30px}
+  .big{font-size:26px!important}
+  .foot{gap:10px}.foot button{min-height:64px;font-size:19px;padding:0 10px}
+  .sug button{font-size:20px}
+  .hist,.hist tbody,.hist tr,.hist td{display:block}
+  .hist tr{border:2px solid var(--gris);border-radius:12px;margin-bottom:10px;padding:6px 10px}
+  .hist td{border:0;padding:3px 0}.hist .r{text-align:left}
+}
 /* teclado numérico */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:8}
 .pad{background:#fff;border-radius:18px;padding:16px;width:min(440px,94vw);display:grid;gap:10px}
@@ -96,10 +125,10 @@ h1{font-size:27px;margin:0 0 8px;text-align:center}
 </head>
 <body>
 <header>
-  <button id="bHome" aria-label="Inicio">🏠 Inicio</button>
+  <button id="bHome" aria-label="Inicio">🏠<span class="t"> Inicio</span></button>
   <span class="paso" id="pasoTxt">Nueva venta</span>
   <div id="sync" role="button"><span id="syncTxt">—</span></div>
-  <button id="bHist">Mis ventas</button>
+  <button id="bHist" aria-label="Mis ventas">📋<span class="t"> Mis ventas</span></button>
   <button id="bCfg" aria-label="Configuración">⚙️</button>
 </header>
 <main>
@@ -108,10 +137,9 @@ h1{font-size:27px;margin:0 0 8px;text-align:center}
 <section id="s-cli" class="screen">
   <h1>¿A qué ferretería le vendes?</h1>
   <div id="recientes" class="grid g3"></div>
-  <p class="lbl" style="margin-top:14px" id="cliHint">¿No está arriba? Escriba el nombre con las letras:</p>
-  <input id="cliIn" placeholder="Toque las letras de abajo" autocomplete="off" readonly inputmode="none">
+  <p class="lbl" style="margin-top:14px" id="cliHint">¿No está arriba? Escriba el nombre:</p>
+  <input id="cliIn" placeholder="Toque aquí y escriba" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search">
   <div id="sug" class="sug"></div>
-  <div id="kb" class="kb"></div>
 </section>
 
 <!-- Cliente nuevo -->
@@ -120,9 +148,9 @@ h1{font-size:27px;margin:0 0 8px;text-align:center}
   <div class="mid grid">
     <div class="big" id="nuevoNom" style="font-size:34px"></div>
     <p class="lbl">RUC (si lo tiene, si no déjelo vacío)</p>
-    <input id="nRuc" readonly inputmode="none" placeholder="Toque para escribir">
+    <input id="nRuc" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="Toque para escribir">
     <p class="lbl">Celular (si lo tiene, si no déjelo vacío)</p>
-    <input id="nCel" readonly inputmode="none" placeholder="Toque para escribir">
+    <input id="nCel" inputmode="tel" maxlength="9" autocomplete="off" placeholder="Toque para escribir">
   </div>
   <div class="foot"><button id="nBack">← Atrás</button><button id="nOk" class="pri">Siguiente →</button></div>
 </section>
@@ -287,21 +315,10 @@ function pintarRecientes(){
 }
 $('recientes').addEventListener('click',function(e){var b=e.target.closest('button');if(b)elegir(buscarCli(b.dataset.n)||{nombre:b.dataset.n})});
 function buscarCli(n){return cat.clientes.filter(function(c){return c.nombre===n})[0]}
-(function(){
-  var filas=['1234567890','QWERTYUIOP','ASDFGHJKLÑ','ZXCVBNM'];
-  var h=filas.map(function(f){return '<div class="r" style="grid-template-columns:repeat('+(f.length===7?9:f.length)+',1fr)">'+
-    f.split('').map(function(c){return '<button data-c="'+c+'">'+c+'</button>'}).join('')+
-    (f.length===7?'<button data-c="⌫" style="grid-column:span 2">⌫ Borrar</button>':'')+'</div>'}).join('');
-  h+='<div class="r" style="grid-template-columns:3fr 1fr"><button data-c=" " class="sp">ESPACIO</button><button data-c="CLR" class="sp" style="background:#fde4e4">Limpiar</button></div>';
-  $('kb').innerHTML=h;
-})();
-$('kb').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=b.dataset.c,el=$('cliIn');
-  if(c==='⌫')el.value=el.value.slice(0,-1);else if(c==='CLR')el.value='';else el.value+=c;
-  el.dispatchEvent(new Event('input'));});
 $('cliIn').addEventListener('input',function(){
   var q=this.value.trim().toUpperCase(),h='';
   if(q.length>=2){
-    cat.clientes.filter(function(c){return c.nombre.toUpperCase().indexOf(q)>=0}).slice(0,3)
+    cat.clientes.filter(function(c){return c.nombre.toUpperCase().indexOf(q)>=0}).slice(0,5)
       .forEach(function(c){h+='<button data-n="'+esc(c.nombre)+'">'+esc(c.nombre)+'</button>'});
     h+='<button data-nuevo="1" style="border-color:var(--verde);color:var(--verde)">➕ Nueva: '+esc(q)+'</button>';
   }
@@ -312,8 +329,7 @@ $('sug').addEventListener('click',function(e){var b=e.target.closest('button');i
   if(b.dataset.nuevo){$('nuevoNom').textContent=$('cliIn').value.trim().toUpperCase();$('nRuc').value='';$('nCel').value='';ver('nuevo')}
   else elegir(buscarCli(b.dataset.n))});
 $('nBack').onclick=function(){ver('cli')};
-$('nRuc').onclick=function(){var el=this;teclado('RUC (11 números)',el.value,function(v){el.value=v},'num',11)};
-$('nCel').onclick=function(){var el=this;teclado('Celular',el.value,function(v){el.value=v},'num',9)};
+['nRuc','nCel'].forEach(function(id){$(id).addEventListener('input',function(){this.value=this.value.replace(/\D/g,'')})});
 $('nOk').onclick=function(){elegir({nombre:$('nuevoNom').textContent,ruc:$('nRuc').value.trim(),celular:$('nCel').value.trim(),nuevo:true})};
 function elegir(c){venta.cliente=c.nombre;venta.ruc=c.ruc||'';venta.celular=c.celular||'';venta.nuevo=!!c.nuevo;
   $('prodTit').textContent='¿Qué escaleras le vendes a '+c.nombre+'?';pintarProductos();pintar();ver('prod')}
